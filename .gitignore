@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Large intermediate raw image assets
+assets/raw/
+
+# Local Windows shortcuts and OS metadata
+*.lnk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# IDE / editor
+.vscode/
+.idea/
