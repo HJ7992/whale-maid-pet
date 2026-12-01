@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whale Pi Glass Terminal</title>
+  <link rel="stylesheet" href="./xterm.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+    }
+    #terminal-wrap {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      padding: 10px 14px 10px 14px;
+      background: transparent !important;
+    }
+    #terminal,
+    .xterm,
+    .xterm-viewport,
+    .xterm-screen {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+    }
+    .xterm-viewport::-webkit-scrollbar {
+      width: 6px;
+    }
+    .xterm-viewport::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .xterm-viewport::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 3px;
+    }
+    .xterm-viewport::-webkit-scrollbar-thumb:hover {
+      background: rgba(96, 165, 250, 0.45);
+    }
+  </style>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="./xterm.js"></script>
+  <script src="./addon-fit.js"></script>
+</head>
+<body>
+  <div id="terminal-wrap">
+    <div id="terminal"></div>
+  </div>
+  <script>
+    (function () {
+      const GLASS_DARK_THEME = {
+        background: "rgba(0, 0, 0, 0)",
+        foreground: "#E8EEF8",
+        cursor: "#60A5FA",
+        cursorAccent: "#0E131F",
+        selectionBackground: "rgba(96, 165, 250, 0.28)",
+        black: "#1A2234",
+        red: "#FB7185",
+        green: "#34D399",
+        yellow: "#FBBF24",
+        blue: "#60A5FA",
+        magenta: "#C084FC",
+        cyan: "#38BDF8",
+        white: "#E2E8F0",
+        brightBlack: "#64748B",
+        brightRed: "#FDA4AF",
+        brightGreen: "#6EE7B7",
+        brightYellow: "#FDE68A",
+        brightBlue: "#93C5FD",
+        brightMagenta: "#D8B4FE",
+        brightCyan: "#7DD3FC",
+        brightWhite: "#F8FAFC",
+      };
+
+      const term = new window.Terminal({
+        allowTransparency: true,
+        cursorBlink: true,
+        cursorStyle: "bar",
+        cursorWidth: 2,
+        fontFamily: '"Cascadia Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace',
+        fontSize: 13.5,
+        lineHeight: 1.32,
+        letterSpacing: 0.15,
+        scrollback: 8000,
+        convertEol: false,
+        theme: GLASS_DARK_THEME,
+      });
+
+      const FitCtor = (window.FitAddon && window.FitAddon.FitAddon) || window.FitAddon;
+      const fitAddon = new FitCtor();
+      term.loadAddon(fitAddon);
+
+      const container = document.getElementById("terminal");
+      term.open(container);
+
+      let bridge = null;
+      let lastCols = 0;
+      let lastRows = 0;
+
+      function decodeBase64Utf8(b64) {
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+      }
+
+      function syncSize(force) {
+        try {
+          fitAddon.fit();
+        } catch (_) {}
+        const cols = Math.max(40, term.cols || 100);
+        const rows = Math.max(12, term.rows || 28);
+        if (bridge && (force || cols !== lastCols || rows !== lastRows)) {
+          lastCols = cols;
+          lastRows = rows;
+          bridge.resize(cols, rows);
+        }
+      }
+
+      term.attachCustomKeyEventHandler((ev) => {
+        if (ev.type !== "keydown") return true;
+        if (ev.ctrlKey && !ev.altKey && (ev.key === "c" || ev.key === "C")) {
+          if (term.hasSelection()) {
+            const sel = term.getSelection();
+            if (bridge && sel) {
+              bridge.copy_to_clipboard(sel);
+            }
+            term.clearSelection();
+            return false;
+          }
+          return true;
+        }
+        if (ev.ctrlKey && !ev.altKey && (ev.key === "v" || ev.key === "V")) {
+          if (bridge) {
+            bridge.request_paste();
+          }
+          return false;
+        }
+        return true;
+      });
+
+      container.addEventListener("contextmenu", (ev) => {
+        ev.preventDefault();
+        if (!bridge) return;
+        if (term.hasSelection()) {
+          bridge.copy_to_clipboard(term.getSelection());
+          term.clearSelection();
+        } else {
+          bridge.request_paste();
+        }
+      });
+
+      term.onData((data) => {
+        if (bridge) {
+          bridge.send_input(data);
+        }
+      });
+
+      window.whaleTerminal = {
+        focus() {
+          term.focus();
+        },
+        clear() {
+          term.clear();
+        },
+        fit() {
+          syncSize(false);
+        },
+      };
+
+      const ro = new ResizeObserver(() => syncSize(false));
+      ro.observe(container);
+      window.addEventListener("resize", () => syncSize(false));
+
+      if (window.qt && window.qt.webChannelTransport) {
+        new window.QWebChannel(window.qt.webChannelTransport, (channel) => {
+          bridge = channel.objects.terminalBridge;
+          bridge.outputChunk.connect((b64) => {
+            if (b64) {
+              term.write(decodeBase64Utf8(b64));
+            }
+          });
+          bridge.clearRequested.connect(() => {
+            term.reset();
+          });
+          syncSize(true);
+          bridge.frontend_ready(Math.max(40, term.cols || 100), Math.max(12, term.rows || 28));
+          term.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
