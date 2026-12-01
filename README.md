@@ -1,11 +1,11 @@
-# 小鲸女仆 (Whale Maid Pet)
+# 大肥鱼
 
 <p align="center">
-  <img src="assets/sprites/icon.png" width="128" alt="小鲸女仆图标" />
-  <img src="assets/sprites/salute_goofy.png" width="128" alt="小鲸女仆敬礼" />
+  <img src="assets/sprites/icon.png" width="128" alt="大肥鱼图标" />
+  <img src="assets/sprites/salute_goofy.png" width="128" alt="大肥鱼敬礼" />
 </p>
 
-一个基于 **PySide6** 编写的轻量级 Windows 桌面宠物，已深度集成 **Pi (`@earendil-works/pi-coding-agent`) 原生终端工作台** —— 具备透明置顶、不顺拐 8 帧漫步、敬礼、盖小被子午睡（20 秒）等经典桌宠互动，以及双击直达的 **Windows 11 烟熏暗色磨砂毛玻璃 Pi 终端对话框**。
+一个基于 **PySide6** 编写的轻量级 Windows 桌面宠物「**大肥鱼**」，已深度集成 **Pi (`@earendil-works/pi-coding-agent`) 原生终端工作台** —— 具备透明置顶、不顺拐 8 帧漫步、敬礼、盖小被子午睡（20 秒）等经典桌宠互动，以及双击直达的 **Windows 11 烟熏暗色磨砂毛玻璃 Pi 终端对话框**。
 
 ---
 

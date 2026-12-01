@@ -39,7 +39,7 @@ export default function (pi: ExtensionAPI) {
 
 		const preview = formatToolPreview(event.toolName, event.input as Record<string, unknown> | undefined);
 		const confirmed = await ctx.ui.confirm(
-			`小鲸女仆请求执行工具：${event.toolName}`,
+			`大肥鱼请求执行工具：${event.toolName}`,
 			`${preview}\n\n是否允许执行该操作？`,
 		);
 

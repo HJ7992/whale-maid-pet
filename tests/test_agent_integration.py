@@ -1,4 +1,4 @@
-"""Automated unit & offscreen Qt integration tests for 小鲸女仆 frosted-glass Pi terminal."""
+"""Automated unit & offscreen Qt integration tests for 大肥鱼 frosted-glass Pi terminal."""
 
 from __future__ import annotations
 

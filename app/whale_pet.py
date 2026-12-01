@@ -1,4 +1,4 @@
-"""Lightweight standalone PySide6 desktop pet with Pi Agent integration: 小鲸女仆."""
+"""Lightweight standalone PySide6 desktop pet with Pi Agent integration: 大肥鱼."""
 
 from __future__ import annotations
 
@@ -234,7 +234,7 @@ class WhalePetWindow(QWidget):
         return sprites, walk_left_frames, walk_right_frames
 
     def _setup_window(self) -> None:
-        self.setWindowTitle("小鲸女仆")
+        self.setWindowTitle("大肥鱼")
         flags = Qt.WindowType.FramelessWindowHint | Qt.WindowType.Tool
         if self._always_on_top:
             flags |= Qt.WindowType.WindowStaysOnTopHint
@@ -252,7 +252,7 @@ class WhalePetWindow(QWidget):
             self._tray = None
             return
         self._tray = QSystemTrayIcon(icon, self)
-        self._tray.setToolTip("小鲸女仆桌宠 · Pi 智能体")
+        self._tray.setToolTip("大肥鱼 · Pi 智能体")
         self._tray.setContextMenu(self._build_menu())
         self._tray.activated.connect(self._on_tray_activated)
         self._tray.show()
@@ -325,7 +325,7 @@ class WhalePetWindow(QWidget):
         self.move(r.x(), r.y())
 
     def glide_to_corner(self, duration_ms: int = 260) -> None:
-        """Smoothly animate 小鲸女仆 back to the bottom-right corner."""
+        """Smoothly animate 大肥鱼 back to the bottom-right corner."""
         target = self.corner_rect().topLeft()
         if (self.pos() - target).manhattanLength() <= 4:
             self.move(target)

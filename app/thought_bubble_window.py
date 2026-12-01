@@ -589,7 +589,7 @@ class ThoughtBubbleWindow(QWidget):
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Whale · Pi")
+        self.setWindowTitle("大肥鱼 · Pi")
         self.setWindowFlags(
             Qt.WindowType.Window
             | Qt.WindowType.FramelessWindowHint
@@ -642,7 +642,7 @@ class ThoughtBubbleWindow(QWidget):
         self._btn_sidebar.clicked.connect(self._toggle_sidebar)
         hdr.addWidget(self._btn_sidebar)
 
-        self._brand_lbl = QLabel("Whale · Pi", self._title_bar)
+        self._brand_lbl = QLabel("大肥鱼 · Pi", self._title_bar)
         self._brand_lbl.setStyleSheet(f"font-size: 12.5px; font-weight: 600; color: {TEXT_PRIMARY}; letter-spacing: 0.4px;")
         hdr.addWidget(self._brand_lbl)
 

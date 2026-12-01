@@ -1,4 +1,4 @@
-"""Rigidly docked controller pairing 小鲸女仆 with the smoked dark frosted-glass Pi terminal."""
+"""Rigidly docked controller pairing 大肥鱼 with the smoked dark frosted-glass Pi terminal."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ PET_DOCK_OFFSET_Y = 8
 
 
 def compute_locked_pet_pos(win_rect: QRect, pet_size: int) -> QPoint:
-    """Compute 小鲸女仆's fixed relative position docked beside the terminal's bottom-right edge."""
+    """Compute 大肥鱼's fixed relative position docked beside the terminal's bottom-right edge."""
     px = win_rect.left() + win_rect.width() + PET_DOCK_GAP_X
     py = win_rect.top() + win_rect.height() - pet_size + PET_DOCK_OFFSET_Y
     return QPoint(px, py)
@@ -47,7 +47,7 @@ def clamp_locked_pair_origin(
 
 
 class AgentController(QObject):
-    """Coordinates 小鲸女仆 rigidly locked to the frosted-glass Pi terminal window."""
+    """Coordinates 大肥鱼 rigidly locked to the frosted-glass Pi terminal window."""
 
     def __init__(
         self,
@@ -123,7 +123,7 @@ class AgentController(QObject):
         return QRect(origin.x(), origin.y(), target_w, target_h)
 
     def move_locked_pair_by(self, delta: QPoint) -> None:
-        """Move both the frosted terminal window and docked 小鲸女仆 synchronously by `delta`."""
+        """Move both the frosted terminal window and docked 大肥鱼 synchronously by `delta`."""
         if not self.thought_window.isVisible() or self.thought_window.is_maximized_custom:
             return
         geo = self._pet.current_screen_geo()
