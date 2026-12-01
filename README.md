@@ -38,9 +38,12 @@
 
 ---
 
-## 直接下载使用
+## 直接下载使用（推荐）
 
-前往本仓库的 [Releases](https://github.com/HJ7992/whale-maid-pet/releases) 页面获取已发布的单文件包（`v1.0.0` 为经典桌宠基础版；如需体验最新 **Pi 磨砂毛玻璃终端** 功能，推荐使用下方源码运行或自行打包）。
+前往本仓库的 [Releases](https://github.com/HJ7992/whale-maid-pet/releases) 页面下载最新打包好的单文件版可执行程序：
+
+- `WhaleMaidPet-v1.1.0-win64.exe`（Windows 64 位单文件免安装，内置全部透明贴图、离线 `xterm.js`、`pywinpty` 与权限扩展资源；双击即用，无黑框控制台）
+- `WhaleMaidPet-v1.0.0-win64.exe`（轻量经典纯桌宠版）
 
 ---
 
@@ -72,15 +75,20 @@ python app/whale_pet.py
 ```bash
 pip install pyinstaller
 python -m PyInstaller --noconfirm --clean --onefile --windowed ^
-  --name "WhaleMaidPet-win64" ^
+  --name "WhaleMaidPet-v1.1.0-win64" ^
   --icon "assets/sprites/whale_pet.ico" ^
+  --paths "app" ^
+  --hidden-import winpty ^
+  --hidden-import PySide6.QtWebEngineWidgets ^
+  --hidden-import PySide6.QtWebChannel ^
+  --collect-all winpty ^
   --add-data "assets/sprites;assets/sprites" ^
   --add-data "assets/extensions;assets/extensions" ^
   --add-data "assets/terminal;assets/terminal" ^
   "app/whale_pet.py"
 ```
 
-打包产物会输出至 `dist/WhaleMaidPet-win64.exe`。
+打包产物会输出至 `dist/WhaleMaidPet-v1.1.0-win64.exe`（智能体终端功能需本机已安装并配置 `pi` CLI；未安装时桌宠仍可独立运行）。
 
 ---
 
